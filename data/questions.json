@@ -1,0 +1,22 @@
+[
+  {"question": "What was TCS's voluntary attrition rate in IT services?", "company": "TCS", "pages": [25, 55], "answer": "13.7%"},
+  {"question": "What last dividend per share did the TCS board propose for the year?", "company": "TCS", "pages": [8, 238, 316, 323, 325], "answer": "₹31"},
+  {"question": "How many people did Infosys employ at the end of March 2026?", "company": "INFOSYS", "pages": [10, 25, 27, 40, 84, 133, 143, 157, 159], "answer": "3,28,594"},
+  {"question": "What total dividend per share did Infosys announce?", "company": "INFOSYS", "pages": [18], "answer": "₹48"},
+  {"question": "How many retail stores does Reliance run?", "company": "RELIANCE", "pages": [6, 7, 22], "answer": "20,160"},
+  {"question": "How many mobile and broadband customers does Jio have?", "company": "RELIANCE", "pages": [3, 9, 10, 22, 23], "answer": "over 524 million"},
+  {"question": "What was HDFC Bank's gross non-performing asset ratio?", "company": "HDFC", "pages": [5, 400], "answer": "1.15%"},
+  {"question": "What final dividend did HDFC Bank propose?", "company": "HDFC", "pages": [16, 251, 377, 509], "answer": "₹13"},
+  {"question": "What share of ICICI Bank's loans were bad after provisions?", "company": "ICICI", "pages": [12, 131], "answer": "net NPA 0.33%"},
+  {"question": "How much dividend per share did ICICI Bank recommend?", "company": "ICICI", "pages": [63, 227, 339], "answer": "₹12"},
+  {"question": "What was ITC's total dividend per share for the year?", "company": "ITC", "pages": [58, 68, 159, 173, 255, 346], "answer": "₹14.50"},
+  {"question": "What portion of India's tobacco consumption is legal cigarettes?", "company": "ITC", "pages": [69, 70], "answer": "about 10%"},
+  {"question": "What final dividend did HUL's directors recommend?", "company": "HUL", "pages": [18, 80, 247, 320, 419, 460, 461], "answer": "₹22"},
+  {"question": "How much profit after tax did HUL make from continuing business?", "company": "HUL", "pages": [18, 20, 366, 367, 368, 375, 453], "answer": "₹10,652 crore"},
+  {"question": "What total dividend per share did Asian Paints pay for 2025-26?", "company": "ASIANPAINTS", "pages": [109, 148, 150, 198, 200, 209, 253], "answer": "₹27.50"},
+  {"question": "How much revenue did the Asian Paints PPGAP business earn?", "company": "ASIANPAINTS", "pages": [30], "answer": "₹2,468 crore"},
+  {"question": "How many customers does Airtel serve worldwide?", "company": "BHARTIAIRTEL", "pages": [5, 90, 91, 121], "answer": "nearly 666 million"},
+  {"question": "In how many countries does Airtel operate?", "company": "BHARTIAIRTEL", "pages": [11, 90, 104, 121], "answer": "15"},
+  {"question": "What was the value of new orders L&T won during the year?", "company": "LnT", "pages": [42], "answer": "₹4,35,590 crore"},
+  {"question": "What final dividend per share did L&T recommend?", "company": "LnT", "pages": [10], "answer": "₹38"}
+]
