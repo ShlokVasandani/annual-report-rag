@@ -29,6 +29,17 @@ def keep_company(ids: list, chunks: list[dict], company: str) -> list:
     return [i for i in ids if chunks[i]["company"] == company]
 
 
+def retrieve(question, company, model, chunks, vecs, tokens, df, k=10) -> list[dict]:
+    # rank every chunk, filter by company, THEN keep the top 50 of each
+    vector_ids = list(top_k(model.encode(question), vecs, len(chunks)))
+    bm25_ids = list(np.argsort(bm25_scores(tokenize(question), tokens, df))[::-1])
+    if company:
+        vector_ids = keep_company(vector_ids, chunks, company)
+        bm25_ids = keep_company(bm25_ids, chunks, company)
+    best_ids = rrf([vector_ids[:50], bm25_ids[:50]])[:k]
+    return [chunks[i] for i in best_ids]
+
+
 def ask_gemini(prompt: str) -> str:
     client = genai.Client()  # reads GEMINI_API_KEY
     response = client.models.generate_content(
@@ -54,14 +65,7 @@ if __name__ == "__main__":
         raise SystemExit("Unknown company, type it exactly as listed.")
     question = input("Question: ")
 
-    # rank every chunk, filter by company, THEN keep the top 50 of each
-    vector_ids = list(top_k(model.encode(question), vecs, len(chunks)))
-    bm25_ids = list(np.argsort(bm25_scores(tokenize(question), tokens, df))[::-1])
-    if company:
-        vector_ids = keep_company(vector_ids, chunks, company)
-        bm25_ids = keep_company(bm25_ids, chunks, company)
-    best_ids = rrf([vector_ids[:50], bm25_ids[:50]])[:10]
-    retrieved = [chunks[i] for i in best_ids]
+    retrieved = retrieve(question, company, model, chunks, vecs, tokens, df)
 
     print(ask_gemini(build_prompt(question, retrieved)))
     print("\nSources searched:")
