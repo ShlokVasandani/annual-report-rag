@@ -46,13 +46,25 @@ flowchart TD
 
 Hybrid beat both single methods with both chunking styles. With only 20 questions, one question moves hit rate by 0.05, so fixed and paragraph chunking are too close to call.
 
-**About the test set:** the questions were drafted with AI help from the extracted text, and the page numbers have not all been checked by hand against the PDFs. The scores are measured without the company filter.
+**About the test set:** the questions were drafted with AI help from the extracted text, and the page numbers have not all been checked by hand against the PDFs. The scores in the table are measured without the company filter.
+
+### The app's own setup
+
+With the company filter on and 10 chunks sent to the model (fixed chunks, hybrid search), on the same 20 questions:
+
+| Measure | Result |
+|---|---|
+| Hit rate@5 | 0.80 |
+| Hit rate@10 | 0.90 |
+| Answers matching the expected answer | 19 of 20 |
+
+The one miss was ICICI Bank's net non-performing asset ratio, where the app replied "This data does not exist". Answers were compared with the test set's expected answers, which were not all checked against the PDFs. Run it with `python src/check.py`.
 
 ## Known limits
 
 - **Charts can be read wrongly.** PDF extraction separates a chart's labels from its numbers. For HDFC Bank's employee turnover chart, the app gave all four years the wrong values while citing the correct page. A citation shows where to check; it does not guarantee the answer.
 - **Tables lose their column headings** when flattened to text.
-- **Missed pages.** For TCS's attrition rate, the first version answered "This data does not exist" because the right page was not retrieved. Adding a company filter and sending 10 chunks instead of 5 fixed that question. Top 10 has not been evaluated across the test set.
+- **Missed pages.** For TCS's attrition rate, the first version answered "This data does not exist" because the right page was not retrieved. Adding a company filter and sending 10 chunks instead of 5 fixed that question.
 - Page numbers are PDF viewer pages, not the printed ones.
 
 ## What I learned
@@ -77,7 +89,7 @@ To rebuild the data, put the report PDFs in `data/raw/`, then run `python src/ex
 
 - Layout-aware extraction for charts and tables
 - Hand-check the test set and add everyday-worded questions
-- Evaluate with the company filter and at top 10
+- Fix the other ways the rupee sign is extracted in some reports
 
 ---
 
