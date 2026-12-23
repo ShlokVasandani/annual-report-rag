@@ -30,7 +30,6 @@ def keep_company(ids: list, chunks: list[dict], company: str) -> list:
 
 
 def retrieve(question, company, model, chunks, vecs, tokens, df, k=10) -> list[dict]:
-    # rank every chunk, filter by company, THEN keep the top 50 of each
     vector_ids = list(top_k(model.encode(question), vecs, len(chunks)))
     bm25_ids = list(np.argsort(bm25_scores(tokenize(question), tokens, df))[::-1])
     if company:
@@ -41,7 +40,7 @@ def retrieve(question, company, model, chunks, vecs, tokens, df, k=10) -> list[d
 
 
 def ask_gemini(prompt: str) -> str:
-    client = genai.Client()  # reads GEMINI_API_KEY
+    client = genai.Client()
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=prompt,

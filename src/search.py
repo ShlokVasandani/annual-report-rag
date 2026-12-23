@@ -5,5 +5,5 @@ def cosine_scores(query: np.ndarray, docs: np.ndarray) -> np.ndarray:
 
 def top_k(query: np.ndarray, docs: np.ndarray, k: int) -> np.ndarray:
     scores = cosine_scores(query, docs)
-    order = np.argsort(scores)[::-1]      # positions, best first
+    order = np.argsort(scores)[::-1]      
     return order[:k]

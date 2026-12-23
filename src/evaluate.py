@@ -11,15 +11,15 @@ def first_hit_rank(ids: list, chunks: list[dict], company: str, pages: list[int]
         c = chunks[i]
         if c["company"] == company and c["page"] in pages:
             return rank
-    return 0                       # not found
+    return 0
 
 def evaluate(search, questions, chunks):
     ranks = []
     for t in questions:
         ids = search(t["question"])[:10]
         ranks.append(first_hit_rank(ids, chunks, t["company"], t["pages"]))
-    hit5 = sum(1 for r in ranks if 0 < r <= 5) / len(ranks)   # found, and in the top 5
-    mrr = sum(1 / r for r in ranks if r > 0) / len(ranks)     # 1 over the position (top 10)
+    hit5 = sum(1 for r in ranks if 0 < r <= 5) / len(ranks)
+    mrr = sum(1 / r for r in ranks if r > 0) / len(ranks)
     return round(hit5, 2), round(mrr, 2)
 
 if __name__ == "__main__":

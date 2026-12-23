@@ -18,11 +18,11 @@ def tf_part(tf: int, length: int, avg_length: float, k1: float = 1.5, b: float =
 def bm25_scores(query: list[str], docs: list[list[str]], df: dict[str, int]) -> np.ndarray:
     N = len(docs)
     avg_length = sum(len(d) for d in docs) / N
-    scores = np.zeros(N)                     # one score per chunk, starting at 0
+    scores = np.zeros(N)
 
     for i, words in enumerate(docs):
         for w in query:
-            tf = words.count(w)              # times w appears in this chunk
+            tf = words.count(w)
             if tf > 0:
                 scores[i] += idf(N, df[w]) * tf_part(tf,len(words), avg_length)
     return scores

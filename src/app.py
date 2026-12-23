@@ -17,6 +17,8 @@ def load_data():
     model = SentenceTransformer("all-MiniLM-L6-v2")
     with open("data/processed/chunks_fixed.json") as f:
         chunks = json.load(f)
+    for c in chunks:
+        c["text"] = c["text"].replace("`", "₹")
     vecs = np.load("data/processed/vecs_fixed.npy")
     tokens = [tokenize(c["text"]) for c in chunks]
     return model, chunks, vecs, tokens, doc_freq(tokens)
@@ -26,10 +28,10 @@ def ask_with_retry(prompt: str, tries: int = 3) -> str:
     for attempt in range(tries):
         try:
             return ask_gemini(prompt)
-        except errors.ServerError:  # 5xx: Google's side, often temporary
+        except errors.ServerError:
             if attempt == tries - 1:
                 raise
-            time.sleep(2 ** attempt)  # wait 1s, then 2s
+            time.sleep(2 ** attempt)
 
 
 st.title("Ask Indian annual reports")
@@ -51,7 +53,7 @@ if asked and question.strip():
             st.warning("Gemini is busy right now. Please try again in a minute.")
             st.stop()
         except errors.ClientError as e:
-            if e.code == 429:  # free-tier limit reached
+            if e.code == 429:
                 st.warning("The free request limit is used up. Please try again later.")
             else:
                 st.error(f"Gemini request failed: {e}")
@@ -60,7 +62,7 @@ if asked and question.strip():
             st.error(f"Gemini request failed: {e}")
             st.stop()
 
-    st.markdown(answer.replace("$", "\\$"))  # stop $ being read as maths
+    st.markdown(answer.replace("$", "\\$"))
     st.subheader("Source chunks sent to the model")
     for c in retrieved:
         with st.expander(f"{c['company']}, page {c['page']}"):
