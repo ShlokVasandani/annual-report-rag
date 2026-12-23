@@ -1,4 +1,5 @@
 import json
+import re
 import time
 import numpy as np
 import streamlit as st
@@ -19,6 +20,9 @@ def load_data():
         chunks = json.load(f)
     for c in chunks:
         c["text"] = c["text"].replace("`", "₹")
+        if c["company"] == "LnT":
+            c["text"] = c["text"].replace("¢", "₹")
+            c["text"] = re.sub(r"\bJ\s?(?=\d)", "₹ ", c["text"])
     vecs = np.load("data/processed/vecs_fixed.npy")
     tokens = [tokenize(c["text"]) for c in chunks]
     return model, chunks, vecs, tokens, doc_freq(tokens)
