@@ -43,7 +43,7 @@ def retrieve(question, company, model, chunks, vecs, tokens, df, k=10) -> list[d
 def ask_gemini(prompt: str) -> str:
     client = genai.Client()  # reads GEMINI_API_KEY
     response = client.models.generate_content(
-        model="gemini-3.6-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
     )
     return response.text

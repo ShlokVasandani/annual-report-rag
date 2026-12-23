@@ -50,6 +50,12 @@ if asked and question.strip():
         except errors.ServerError:
             st.warning("Gemini is busy right now. Please try again in a minute.")
             st.stop()
+        except errors.ClientError as e:
+            if e.code == 429:  # free-tier limit reached
+                st.warning("The free request limit is used up. Please try again later.")
+            else:
+                st.error(f"Gemini request failed: {e}")
+            st.stop()
         except Exception as e:
             st.error(f"Gemini request failed: {e}")
             st.stop()
