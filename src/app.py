@@ -1,7 +1,9 @@
 import json
+import time
 import numpy as np
 import streamlit as st
 from dotenv import load_dotenv
+from google.genai import errors
 from sentence_transformers import SentenceTransformer
 
 from answer import retrieve, build_prompt, ask_gemini
@@ -20,6 +22,16 @@ def load_data():
     return model, chunks, vecs, tokens, doc_freq(tokens)
 
 
+def ask_with_retry(prompt: str, tries: int = 3) -> str:
+    for attempt in range(tries):
+        try:
+            return ask_gemini(prompt)
+        except errors.ServerError:  # 5xx: Google's side, often temporary
+            if attempt == tries - 1:
+                raise
+            time.sleep(2 ** attempt)  # wait 1s, then 2s
+
+
 st.title("Ask Indian annual reports")
 model, chunks, vecs, tokens, df = load_data()
 companies = sorted({c["company"] for c in chunks})
@@ -34,7 +46,10 @@ if asked and question.strip():
     with st.spinner("Searching the reports..."):
         retrieved = retrieve(question, chosen, model, chunks, vecs, tokens, df)
         try:
-            answer = ask_gemini(build_prompt(question, retrieved))
+            answer = ask_with_retry(build_prompt(question, retrieved))
+        except errors.ServerError:
+            st.warning("Gemini is busy right now. Please try again in a minute.")
+            st.stop()
         except Exception as e:
             st.error(f"Gemini request failed: {e}")
             st.stop()
